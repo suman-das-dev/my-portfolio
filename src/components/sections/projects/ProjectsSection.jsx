@@ -1,75 +1,70 @@
-import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
+import { ArrowUpRight, Github, KeyRound, Link2, MapPin, MousePointer2, QrCode } from "lucide-react";
 import { projects } from "../../../data/portfolio.js";
 import SectionHeading from "../../ui/SectionHeading.jsx";
 
 function ProjectPreview({ project }) {
+  const isLinkPro = project.preview === "linkpro";
+
   return (
     <a
-      className={`group relative block h-[245px] overflow-hidden px-6 pt-[22px] max-[900px]:h-[clamp(220px,38vw,300px)] max-[560px]:h-[215px] max-[560px]:px-[13px] max-[560px]:pt-4 ${project.preview === "realestate" ? "bg-[radial-gradient(ellipse_at_23%_60%,rgba(201,255,79,0.05),transparent_44%),#101216]" : "bg-[radial-gradient(ellipse_at_70%_30%,rgba(201,255,79,0.05),transparent_48%),#101216]"}`}
+      className="group relative block h-[270px] overflow-hidden max-[560px]:h-[225px]"
       href={project.href}
       target="_blank"
       rel="noreferrer"
       aria-label={`Open ${project.title} project`}
     >
-      <div className="relative h-full overflow-hidden rounded-t-[10px] border border-b-0 border-line-soft bg-[#17191f] shadow-[0_13px_32px_#00000066] transition-transform duration-300 group-hover:-translate-y-[5px]">
-        <div className="flex h-[27px] items-center gap-[9px] border-b border-line-soft px-[10px] font-mono text-[7px] font-medium text-muted">
-          <div className="flex gap-1"><i className="size-[5px] rounded-full bg-lime" /><i className="size-[5px] rounded-full bg-subtle" /><i className="size-[5px] rounded-full bg-[#555860]" /></div>
-          <span className="flex-1 text-center">{project.previewLabel}</span>
-          <ExternalLink className="text-lime" size={13} />
-        </div>
-        {project.preview === "linkpro" ? (
-          <div className="grid h-[calc(100%-27px)] grid-cols-[48px_1fr] text-text">
-            <aside className="flex flex-col items-center gap-[15px] border-r border-line-soft py-3 text-[10px] text-muted">
-              <b className="mb-[3px] font-display text-xs font-extrabold text-text">link<span className="text-lime">.</span></b>
-              <i>⌂</i><i>↗</i><i>▦</i><i>▤</i>
-            </aside>
-            <div className="px-[4%] py-3">
-              <div className="flex items-center justify-between">
-                <div className="grid gap-[3px]"><small className="font-mono text-[6px] font-medium text-subtle">WORKSPACE / OVERVIEW</small><strong className="font-display text-[clamp(12px,1.4vw,16px)] font-bold">Your links</strong></div>
-                <span className="rounded-[4px] bg-panel px-[9px] py-[6px] font-mono text-[6px] font-medium text-text">+ Create link</span>
+      {isLinkPro ? (
+        <div className="relative h-full overflow-hidden bg-[radial-gradient(ellipse_at_85%_12%,rgba(201,255,79,0.12),transparent_32%),linear-gradient(145deg,#171a1e,#090a0d)] p-[18px] max-[560px]:p-3">
+          <div className="absolute -bottom-28 -left-16 size-64 rounded-full border border-lime/10 shadow-[0_0_0_24px_#c9ff4f05,0_0_0_48px_#c9ff4f04]" />
+          <div className="group relative h-full rotate-[-1deg] overflow-hidden rounded-[14px] border border-white/10 bg-[#0e1014]/95 shadow-[0_18px_48px_#00000070] transition-transform duration-300 group-hover:rotate-0">
+            <div className="flex h-9 items-center justify-between border-b border-white/[.08] px-4">
+              <span className="inline-flex items-center gap-2 font-display text-[11px] font-bold text-white"><span className="grid size-5 place-items-center rounded-md bg-lime text-[#101216]"><Link2 size={12} /></span> link<span className="-ml-2 text-lime">.</span>pro</span>
+              <span className="inline-flex items-center gap-[6px] rounded-full border border-white/10 bg-white/[.04] px-2 py-1 font-mono text-[7px] text-copy"><i className="size-[5px] rounded-full bg-lime" /> PRODUCT PREVIEW</span>
+            </div>
+            <div className="grid h-[calc(100%-36px)] grid-cols-[minmax(0,1fr)_126px] gap-3 p-[14px] max-[560px]:grid-cols-[minmax(0,1fr)_82px] max-[560px]:gap-2 max-[560px]:p-[10px]">
+              <div className="min-w-0">
+                <p className="m-0 font-mono text-[7px] font-medium tracking-[.12em] text-muted">LINK ANALYTICS</p>
+                <div className="mt-[7px]">
+                  <strong className="block font-display text-[18px] font-bold leading-tight tracking-[-.04em] text-white max-[560px]:text-base">Your links,<br />working smarter.</strong>
+                  <span className="mt-1 block text-[8px] text-copy">Clicks, scans and bio pages in one place</span>
+                </div>
+                <div className="mt-3 flex h-[68px] items-end gap-[7px] border-b border-white/10 pb-1 max-[560px]:gap-1">
+                  {["h-7", "h-10", "h-8", "h-14", "h-11", "h-[62px]", "h-[53px]"].map((height, index) => (
+                    <span className={`flex-1 rounded-t-[3px] bg-gradient-to-t from-lime/20 to-lime/80 ${height}`} key={index} />
+                  ))}
+                </div>
+                <div className="mt-2 grid grid-cols-3 gap-[6px] max-[560px]:gap-1">
+                  <div className="rounded-md border border-white/[.07] bg-white/[.03] p-[6px] max-[560px]:p-1"><Link2 className="mb-1 text-lime" size={12} /><span className="block font-mono text-[6px] text-copy">SHORT LINKS</span></div>
+                  <div className="rounded-md border border-white/[.07] bg-white/[.03] p-[6px] max-[560px]:p-1"><QrCode className="mb-1 text-lime" size={12} /><span className="block font-mono text-[6px] text-copy">QR CODES</span></div>
+                  <div className="rounded-md border border-white/[.07] bg-white/[.03] p-[6px] max-[560px]:p-1"><MousePointer2 className="mb-1 text-lime" size={12} /><span className="block font-mono text-[6px] text-copy">BIO PAGES</span></div>
+                </div>
               </div>
-              <div className="my-3 grid grid-cols-3 gap-[7px]">
-                <div className="grid min-h-[51px] content-between rounded-[5px] border border-line-soft bg-[#202228] p-2 max-[900px]:min-h-[60px]"><i className="font-mono text-xs not-italic text-lime">↗</i><span className="font-mono text-[5px] font-medium tracking-[.04em] text-copy">BRANDED SHORT LINKS</span></div>
-                <div className="grid min-h-[51px] content-between rounded-[5px] border border-line-soft bg-[#202228] p-2 max-[900px]:min-h-[60px]"><i className="font-mono text-xs not-italic text-lime">▦</i><span className="font-mono text-[5px] font-medium tracking-[.04em] text-copy">DYNAMIC QR CODES</span></div>
-                <div className="grid min-h-[51px] content-between rounded-[5px] border border-line-soft bg-[#202228] p-2 max-[900px]:min-h-[60px]"><i className="font-mono text-xs not-italic text-lime">▤</i><span className="font-mono text-[5px] font-medium tracking-[.04em] text-copy">LINK-IN-BIO PAGES</span></div>
-              </div>
-              <div className="grid gap-[6px]">
-                <small className="font-mono text-[6px] font-medium text-subtle">LINK PERFORMANCE</small>
-                <span className="flex items-center gap-[6px] border-t border-line-soft py-[5px] text-[6px] text-copy"><i className="size-[5px] rounded-full bg-lime" /> Click and scan analytics <b className="ml-auto font-medium text-lime">↗</b></span>
-                <span className="flex items-center gap-[6px] border-t border-line-soft py-[5px] text-[6px] text-copy"><i className="size-[5px] rounded-full bg-lime" /> Live date-range filters <b className="ml-auto font-medium text-lime">↗</b></span>
-                <span className="flex items-center gap-[6px] border-t border-line-soft py-[5px] text-[6px] text-copy"><i className="size-[5px] rounded-full bg-lime" /> Subscriber billing <b className="ml-auto font-medium text-lime">↗</b></span>
-              </div>
+              <aside className="grid content-center justify-items-center gap-2 rounded-[10px] border border-lime/15 bg-[linear-gradient(160deg,#1d2220,#101216)] p-2 text-center max-[560px]:px-1">
+                <div className="grid size-[68px] place-items-center rounded-lg border border-white/10 bg-[#0b0d0e] text-lime max-[560px]:size-[52px]"><QrCode size={48} strokeWidth={1.4} className="max-[560px]:size-9" /></div>
+                <span className="font-mono text-[7px] font-medium uppercase tracking-[.08em] text-muted">Dynamic QR</span>
+                <span className="font-mono text-[6px] uppercase tracking-[.06em] text-copy">Scan-ready links</span>
+              </aside>
             </div>
           </div>
+        </div>
         ) : (
-          <div className="h-[calc(100%-27px)] px-[5%] text-text">
-            <div className="flex h-9 items-center justify-between border-b border-line-soft">
-              <b className="font-display text-[10px] font-extrabold tracking-[-.03em]">PROPERTY<span className="text-lime">.</span></b>
-              <small className="font-mono text-[5px] font-medium text-muted max-[560px]:hidden">LISTINGS　 DETAILS　 GALLERY</small>
-              <span className="font-mono text-[6px] font-semibold text-[#c3c4ca]">EXPLORE</span>
+          <div className="relative h-full overflow-hidden bg-[#101216]">
+            <img className="absolute inset-0 size-full object-cover brightness-[.78] contrast-[1.06] saturate-[.88] transition-transform duration-700 group-hover:scale-[1.04]" src="/real-estate-cover.jpg" alt="Warm, modern living room featured in a property listing" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090a0d]/95 via-[#090a0d]/25 to-[#090a0d]/10" />
+            <div className="absolute inset-x-5 top-5 flex items-center justify-between max-[560px]:inset-x-4 max-[560px]:top-4">
+              <span className="inline-flex items-center gap-[6px] rounded-full border border-white/20 bg-[#090a0d]/50 px-3 py-[7px] font-mono text-[8px] font-medium uppercase tracking-[.1em] text-white backdrop-blur-md"><MapPin size={12} className="text-lime" /> Property collection</span>
+              <span className="grid size-9 place-items-center rounded-full border border-white/20 bg-[#090a0d]/40 text-white backdrop-blur-md"><ArrowUpRight size={16} /></span>
             </div>
-            <div className="grid gap-[3px] py-[9px] pb-[10px]">
-              <small className="font-mono text-[6px] font-medium tracking-[.08em] text-lime">FIND A PLACE THAT FEELS LIKE HOME</small>
-              <strong className="font-display text-[clamp(14px,1.8vw,21px)] font-bold leading-[1.1] tracking-[-.05em]">Spaces to call <em className="font-serif font-normal not-italic text-lime">your own.</em></strong>
-            </div>
-            <div className="grid h-[94px] grid-cols-[1.25fr_1fr] grid-rows-2 gap-[7px] max-[900px]:h-[115px]">
-              <div className="relative row-span-2 flex items-end overflow-hidden rounded-[5px] bg-[linear-gradient(140deg,#24272d,#17191f)] p-[7px]">
-                <i className="absolute inset-[10px_12px_20px] border border-b-0 border-lime/20 bg-[linear-gradient(155deg,transparent_49%,rgba(201,255,79,0.3)_50%_52%,transparent_53%)] [clip-path:polygon(50%_0,100%_34%,90%_34%,90%_100%,10%_100%,10%_34%,0_34%)]" />
-                <span className="relative z-[1] font-mono text-[5px] font-medium tracking-[.08em] text-[#e4e5e8]">INTERACTIVE PROPERTY GALLERY</span>
-              </div>
-              <div className="relative flex items-end overflow-hidden rounded-[5px] bg-[repeating-linear-gradient(45deg,#1d2026_0_12px,#262930_12px_14px)] p-[7px]">
-                <i className="absolute inset-[7px_10px_23px] bg-[radial-gradient(circle_at_54%_46%,#c9ff4f_0_3px,transparent_4px)]" />
-                <span className="relative z-[1] font-mono text-[5px] font-medium tracking-[.08em] text-[#e4e5e8]">GOOGLE MAPS</span>
-              </div>
-              <div className="relative flex items-end overflow-hidden rounded-[5px] bg-[#1b1d22] p-[7px]">
-                <i className="absolute inset-[9px_15px_24px] border-y-2 border-lime/30" />
-                <span className="relative z-[1] font-mono text-[5px] font-medium tracking-[.08em] text-[#e4e5e8]">PROPERTY DETAILS</span>
+            <div className="absolute bottom-5 left-6 right-6 max-[560px]:bottom-4 max-[560px]:left-4 max-[560px]:right-4">
+              <span className="font-mono text-[8px] font-medium uppercase tracking-[.16em] text-lime">A PLACE TO CALL HOME</span>
+              <h3 className="mb-3 mt-2 max-w-[360px] font-display text-[clamp(24px,3vw,38px)] font-semibold leading-[1.02] tracking-[-.055em] text-white max-[560px]:text-[25px]">Find your next<br />favorite place.</h3>
+              <div className="flex items-center gap-2 text-[9px] text-white/85">
+                <span className="rounded-full border border-white/20 bg-white/10 px-[10px] py-[6px] backdrop-blur-sm">Image gallery</span>
+                <span className="rounded-full border border-white/20 bg-white/10 px-[10px] py-[6px] backdrop-blur-sm">Maps</span>
               </div>
             </div>
           </div>
         )}
-        <span className="absolute right-[10px] top-[10px] grid size-[30px] translate-x-[-3px] translate-y-[3px] place-items-center rounded-full border border-[#45474e] bg-[#1b1d22] text-text opacity-0 transition group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={17} /></span>
-      </div>
     </a>
   );
 }
@@ -110,6 +105,12 @@ function ProjectsSection() {
                   </a>
                 </div>
                 <p className="mb-[14px] mt-[9px] text-[11px] leading-[1.75] text-copy max-[560px]:text-[10px]">{project.description}</p>
+                {project.preview === "linkpro" && (
+                  <p className="mb-3 inline-flex items-center gap-2 rounded-lg border border-lime/20 bg-lime/5 px-3 py-2 text-[10px] font-medium text-copy">
+                    <KeyRound size={13} className="text-lime" aria-hidden="true" />
+                    Demo access available on request
+                  </p>
+                )}
                 <ul className="my-0 grid list-none gap-[7px] border-y border-line-soft py-[13px] pl-0">
                   {project.highlights.map((highlight) => <li className="flex items-start gap-2 text-[10px] leading-[1.6] text-[#aeb0b7] max-[560px]:text-[10px]" key={highlight}><span className="mt-[5px] size-[5px] shrink-0 rounded-full bg-lime" />{highlight}</li>)}
                 </ul>

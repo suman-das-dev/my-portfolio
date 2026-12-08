@@ -46,10 +46,10 @@ function HeroSection() {
 
         <div className="relative grid min-h-[500px] place-items-center max-[980px]:min-h-[460px] max-[720px]:mt-1 max-[720px]:min-h-[440px] max-[460px]:min-h-[385px]">
           <div className="absolute size-[315px] rounded-full bg-lime/[.07] blur-[2px] max-[460px]:size-[230px]" />
-          <div className="absolute size-[420px] rounded-full border border-lime/10 max-[980px]:size-[350px] max-[720px]:size-[350px] max-[460px]:size-[290px]" />
-          <div className="absolute size-[350px] rounded-full border border-dashed border-lime/25 max-[980px]:size-[295px] max-[720px]:size-[295px] max-[460px]:size-[245px]" />
+          <div className="absolute size-[420px] animate-spin rounded-full border border-lime/10 border-t-lime/50 [animation-duration:48s] [animation-direction:reverse] motion-reduce:animate-none max-[980px]:size-[350px] max-[720px]:size-[350px] max-[460px]:size-[290px]" />
+          <div className="absolute size-[350px] animate-spin rounded-full border border-dashed border-lime/25 [animation-duration:32s] motion-reduce:animate-none max-[980px]:size-[295px] max-[720px]:size-[295px] max-[460px]:size-[245px]" />
           <div className="relative z-[1] aspect-[3/4] w-[min(350px,74%)] rotate-2 overflow-hidden rounded-[22px_22px_110px_22px] border border-lime/40 bg-lime/5 p-[7px] shadow-[0_35px_90px_#05152e80] max-[720px]:w-[min(330px,71%)] max-[460px]:w-[min(280px,76%)]">
-            <img className="h-full w-full rounded-[16px_16px_102px_16px] object-cover object-[center_45%]" src={profile.portrait} alt={profile.name} width="1050" height="1400" fetchpriority="high" />
+            <img className="h-full w-full rounded-[16px_16px_102px_16px] object-cover object-[center_45%] brightness-[.86] contrast-[1.08] saturate-[.92]" src={profile.portrait} alt={profile.name} width="1050" height="1400" fetchpriority="high" />
             <span className="pointer-events-none absolute inset-[7px] rounded-[16px_16px_102px_16px] border border-white/20" />
           </div>
           <div className="absolute right-[4%] top-[38px] z-[2] grid rotate-1 gap-1 rounded-lg border border-lime/20 bg-panel/95 px-[14px] py-[11px] font-mono text-[8px] font-medium leading-[1.5] tracking-[.08em] text-[#d3d4d8] max-[720px]:right-[8%] max-[460px]:right-[1%] max-[460px]:top-6 max-[460px]:px-[10px] max-[460px]:py-2 max-[460px]:text-[7px]">
