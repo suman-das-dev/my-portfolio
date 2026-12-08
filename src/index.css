@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #090a0d;
+  --color-page-soft: #0d0f12;
+  --color-panel: #14161b;
+  --color-panel-raised: #15171c;
+  --color-panel-hover: #1b1e24;
+  --color-text: #f3f4f6;
+  --color-copy: #b4b6bd;
+  --color-muted: #a0a2aa;
+  --color-subtle: #858790;
+  --color-lime: #c9ff4f;
+  --color-line: #292b31;
+  --color-line-soft: #34363c;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --animate-marquee: marquee-scroll 36s linear infinite;
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
